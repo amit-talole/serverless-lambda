@@ -1,0 +1,27 @@
+# "org" ensures this Service is used with the correct Serverless Framework Access Key.
+org: taloleamit2016
+# "app" enables Serverless Framework Dashboard features and sharing them with other Services.
+app: test
+# "service" is the name of this project. This will also be added to your AWS resource names.
+service: test
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: ap-south-1
+
+plugins:
+    - serverless-offline
+
+custom:
+  serverless-offline:
+    noPrependStageInUrl: true   # 🔥 VERY IMPORTANT
+
+
+functions:
+  api:
+    handler: handler.handler
+    events:
+      - http:
+          path: /{proxy+}
+          method: ANY
